@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Coins Market</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:Arial,Helvetica,sans-serif;
+      background:#07110f;
+      color:#fff;
+      min-height:100vh;
+    }
+    a{text-decoration:none;color:inherit}
+    .header{
+      position:sticky;top:0;z-index:10;
+      background:rgba(7,17,15,.92);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(72,255,190,.12);
+    }
+    .nav{
+      max-width:1200px;margin:auto;padding:18px 22px;
+      display:flex;align-items:center;justify-content:space-between;gap:20px;
+    }
+    .logo{font-size:24px;font-weight:900;letter-spacing:.5px}
+    .logo span{color:#43f5b8}
+    .nav-links{display:flex;gap:22px;color:#aab8b4;font-size:14px}
+    .nav-links a:hover{color:#43f5b8}
+    .cart{
+      border:1px solid rgba(67,245,184,.25);
+      background:#10221d;color:#fff;border-radius:12px;
+      padding:10px 15px;cursor:pointer
+    }
+    .hero{
+      max-width:1200px;margin:0 auto;padding:70px 22px 45px;
+      display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center
+    }
+    .badge{
+      display:inline-block;background:rgba(67,245,184,.1);
+      color:#43f5b8;border:1px solid rgba(67,245,184,.2);
+      border-radius:999px;padding:8px 12px;font-size:13px;margin-bottom:18px
+    }
+    h1{font-size:clamp(42px,6vw,72px);line-height:.98;margin-bottom:20px}
+    .hero p{color:#9caaa6;font-size:18px;line-height:1.6;max-width:650px}
+    .hero-card{
+      min-height:280px;border-radius:28px;padding:28px;
+      background:linear-gradient(145deg,#14382d,#0d1917);
+      border:1px solid rgba(67,245,184,.18);
+      box-shadow:0 25px 80px rgba(0,0,0,.35)
+    }
+    .hero-card .big{font-size:82px;font-weight:900;color:#43f5b8}
+    .hero-card p{font-size:15px;margin-top:8px}
+    .section{max-width:1200px;margin:auto;padding:35px 22px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px}
+    .section h2{font-size:30px}
+    .muted{color:#84938f;font-size:14px}
+    .grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:18px
+    }
+    .card{
+      background:#0d1917;border:1px solid rgba(255,255,255,.07);
+      border-radius:20px;padding:20px;transition:.2s;
+    }
+    .card:hover{transform:translateY(-4px);border-color:rgba(67,245,184,.3)}
+    .icon{
+      height:150px;border-radius:15px;
+      display:flex;align-items:center;justify-content:center;
+      font-size:58px;background:linear-gradient(135deg,#102c25,#17201f);
+      margin-bottom:18px
+    }
+    .card h3{font-size:20px;margin-bottom:8px}
+    .card p{color:#879692;font-size:14px;line-height:1.5;min-height:42px}
+    .price-row{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+    .price{font-size:22px;font-weight:800}
+    .btn{
+      border:0;border-radius:11px;padding:11px 15px;
+      background:#43f5b8;color:#06100d;font-weight:800;cursor:pointer
+    }
+    .btn:hover{filter:brightness(1.08)}
+    .categories{
+      display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px
+    }
+    .category{
+      background:#101f1c;color:#a9b8b3;border:1px solid rgba(255,255,255,.06);
+      border-radius:999px;padding:9px 14px;cursor:pointer
+    }
+    .category.active,.category:hover{background:#15372e;color:#43f5b8;border-color:rgba(67,245,184,.25)}
+    .footer{
+      margin-top:50px;border-top:1px solid rgba(255,255,255,.07);
+      color:#72817d;text-align:center;padding:30px 20px;font-size:13px
+    }
+    .notice{
+      margin-top:20px;padding:15px 18px;border-radius:14px;
+      background:#101b19;border:1px solid rgba(255,255,255,.06);color:#8e9d98;font-size:13px
+    }
+    @media(max-width:800px){
+      .hero{grid-template-columns:1fr;padding-top:45px}
+      .grid{grid-template-columns:1fr}
+      .nav-links{display:none}
+      .hero-card{min-height:200px}
+      .hero-card .big{font-size:60px}
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <nav class="nav">
+    <div class="logo">GAME <span>COINS</span> MARKET</div>
+    <div class="nav-links">
+      <a href="#games">Игры</a>
+      <a href="#subscriptions">Подписки</a>
+      <a href="#support">Поддержка</a>
+    </div>
+    <button class="cart" onclick="showMessage('Корзина пока пуста')">🛒 Корзина</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <div class="badge">Быстрое оформление игровых товаров</div>
+      <h1>Игровая валюта<br><span style="color:#43f5b8">в одном месте</span></h1>
+      <p>Добро пожаловать в Game Coins Market. Выбирайте игру, товар или подписку и оформляйте заказ.</p>
+      <div style="margin-top:24px">
+        <a class="btn" href="#games">Перейти к товарам</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="big">GCM</div>
+      <p>Game Coins Market</p>
+      <div class="notice">Сайт является демонстрационной версией. Оплата и автоматическая выдача товаров пока не подключены.</div>
+    </div>
+  </section>
+
+  <section class="section" id="games">
+    <div class="section-head">
+      <div>
+        <h2>Пополнение аккаунта</h2>
+        <div class="muted">Выберите игру</div>
+      </div>
+    </div>
+
+    <div class="categories">
+      <button class="category active" onclick="filterGames('all',this)">Все</button>
+      <button class="category" onclick="filterGames('pubg',this)">PUBG Mobile</button>
+      <button class="category" onclick="filterGames('delta',this)">Delta Force</button>
+      <button class="category" onclick="filterGames('arena',this)">Arena Breakout</button>
+    </div>
+
+    <div class="grid" id="gameGrid">
+      <article class="card game pubg">
+        <div class="icon">🎮</div>
+        <h3>PUBG Mobile</h3>
+        <p>Пополнение UC на ваш игровой аккаунт.</p>
+        <div class="price-row"><span class="price">от 60 UC</span><button class="btn" onclick="showMessage('Раздел PUBG Mobile будет доступен после подключения товаров')">Выбрать</button></div>
+      </article>
+
+      <article class="card game delta">
+        <div class="icon">⚡</div>
+        <h3>Delta Force</h3>
+        <p>Игровая валюта и доступные номиналы.</p>
+        <div class="price-row"><span class="price">от 750 ₽</span><button class="btn" onclick="showMessage('Раздел Delta Force будет доступен после подключения товаров')">Выбрать</button></div>
+      </article>
+
+      <article class="card game arena">
+        <div class="icon">🎯</div>
+        <h3>Arena Breakout</h3>
+        <p>Пополнение игрового аккаунта.</p>
+        <div class="price-row"><span class="price">Скоро</span><button class="btn" onclick="showMessage('Товары Arena Breakout пока не добавлены')">Выбрать</button></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="subscriptions">
+    <div class="section-head">
+      <div>
+        <h2>Подписки</h2>
+        <div class="muted">Доступные предложения</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <div class="icon">💎</div>
+        <h3>Roblox Plus</h3>
+        <p>Подписка Roblox Plus.</p>
+        <div class="price-row"><span class="price">600 ₽</span><button class="btn" onclick="showMessage('Для оформления Roblox Plus свяжитесь с поддержкой')">Купить</button></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="support">
+    <div class="card">
+      <h2 style="margin-bottom:10px">💬 Поддержка</h2>
+      <p style="color:#8c9b96;line-height:1.6">Если у вас есть вопрос по товару или заказу, обратитесь в поддержку.</p>
+      <div style="margin-top:18px">
+        <button class="btn" onclick="showMessage('Здесь позже можно указать ссылку на Telegram администратора')">Написать в поддержку</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  © 2026 Game Coins Market
+</footer>
+
+<script>
+  function filterGames(type, button){
+    document.querySelectorAll('.category').forEach(b => b.classList.remove('active'));
+    button.classList.add('active');
+
+    document.querySelectorAll('.game').forEach(card => {
+      card.style.display = (type === 'all' || card.classList.contains(type)) ? '' : 'none';
+    });
+  }
+
+  function showMessage(text){
+    alert(text);
+  }
+</script>
+
+</body>
+</html>
